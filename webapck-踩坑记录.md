@@ -15,7 +15,7 @@ Module build failed: CssSyntaxError: /Users/xierenhong/work/so/src/lib/ionic/css
  @ ./src/components/index.js 7:0-37
 </pre>
 
-3. scss 
+3.scss   
 <pre>
   ERROR in ./~/css-loader!./~/sass-loader!./~/style-loader!./~/css-loader!./~/sass-loader?          sourceMap!./~/autoprefixer-loader!./src/lib/t.scss
   Module build failed:
@@ -24,16 +24,16 @@ Module build failed: CssSyntaxError: /Users/xierenhong/work/so/src/lib/ionic/css
       Invalid CSS after "...load the styles": expected 1 selector or at-rule, was "var content = requi"
       in /Users/xierenhong/work/so/src/lib/t.scss (line 1, column 1)
  @ ./src/lib/t.scss 4:14-304
+ERROR in ./src/lib/t.scss   
 
-ERROR in ./src/lib/t.scss
 </pre>
 
-> 这是因为loader 重复引入 呢 
-> 如下情况：
-1. 在js 中 使用了require 引用style!css!xx.css webpack config 中以配置了相同的loader     
-2. 有公用的base 在base 中写了loader 在  dev 活prod 中 写了loader 并且没有merge 成功的>情况 以会报以上错位
+> 这是因为loader 重复引入 呢     
+> 如下情况：    
+1. 在js 中 使用了require 引用style!css!xx.css webpack config 中以配置了相同的loader         
+2. 有公用的base 在base 中写了loader 在  dev 活prod 中 写了loader 并且没有merge 成功的>情况 以会报以上错位   
 
-😢😢😢**/(ㄒoㄒ)/~~苦逼的教训 试了N种方法 搞了 N小时 还熬夜 才知道的 233**
+😢😢😢**/(ㄒoㄒ)/~~苦逼的教训 试了N种方法 搞了 N小时 还熬夜 才知道的 233**   
 
 
 
