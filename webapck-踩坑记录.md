@@ -1,5 +1,6 @@
 # css sass 等 编译报如下错  
-> 错误      代码：     
+> 错误      代码：                   
+ 
 1. css
 <pre>
   ERROR in ./src/lib/ionic/css/ionic.css
@@ -15,7 +16,7 @@ Module build failed: CssSyntaxError: /Users/xierenhong/work/so/src/lib/ionic/css
  @ ./src/components/index.js 7:0-37
 </pre>
 
-3.scss   
+2. scss   
 <pre>
   ERROR in ./~/css-loader!./~/sass-loader!./~/style-loader!./~/css-loader!./~/sass-loader?          sourceMap!./~/autoprefixer-loader!./src/lib/t.scss
   Module build failed:
