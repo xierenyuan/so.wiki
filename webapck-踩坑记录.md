@@ -1,5 +1,5 @@
 # css sass 等 编译报如下错  
-> 错位带代码：
+> 错误      代码：     
 1. css
 <pre>
   ERROR in ./src/lib/ionic/css/ionic.css
