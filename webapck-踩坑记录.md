@@ -15,7 +15,6 @@ Module build failed: CssSyntaxError: /Users/xierenhong/work/so/src/lib/ionic/css
     at Object.module.exports (/Users/xierenhong/work/so/node_modules/autoprefixer-loader/index.js:54:41)
  @ ./src/components/index.js 7:0-37
 </pre>
-
 2. scss   
 <pre>
   ERROR in ./~/css-loader!./~/sass-loader!./~/style-loader!./~/css-loader!./~/sass-loader?          sourceMap!./~/autoprefixer-loader!./src/lib/t.scss
@@ -35,6 +34,44 @@ ERROR in ./src/lib/t.scss
 2. 有公用的base 在base 中写了loader 在  dev 活prod 中 写了loader 并且没有merge 成功的>情况 以会报以上错位   
 
 😢😢😢**/(ㄒoㄒ)/~~苦逼的教训 试了N种方法 搞了 N小时 还熬夜 才知道的 233**   
+
+
+# build 打包代码后 控制器不能访问的原因 
+>原因是 webpack  UglifyJsPlugin 打包时  混淆了class 类名 导致 如下代码 错位   
+```javascript
+import temp from './index.html';
+import ShopsCtrl from './shops.controller';
+class Config {
+    static ConfigInit($stateProvider) {
+        'ngInject';
+        $stateProvider.state('m.home.shops', {
+            url: '/shops',
+            views: {
+                'shops': {
+                    templateUrl: temp,
+                    controller: ShopsCtrl.name,
+                    controllerAs: 'shop'
+                }
+            }
+        });
+    }
+}
+export default angular.module('so.app.merchants.home.shops', [])
+    .config(Config.ConfigInit)
+    .controller(ShopsCtrl.name, ShopsCtrl)
+    .name;  
+```
+
+> ctrl name 会找不到 解决方案 设置 UglifyJsPlugin mangle 为false
+```javascript  
+new webpack.optimize.UglifyJsPlugin({
+            compress: {
+                warnings: false
+            },
+            //不设置他 class 类名会变形 会导致 Class.name 失效  233 这是一个大坑铭记
+            mangle: false
+        })
+```
 
 
 
